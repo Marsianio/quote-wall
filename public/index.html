@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Wall — Collect &amp; Share Memorable Quotes</title>
+  <meta name="description" content="Quote Wall is a fast, accessible community board for saving, categorizing, and sharing favourite quotes from books, tech, and daily life.">
+  <meta property="og:title" content="Quote Wall — Collect &amp; Share Memorable Quotes">
+  <meta property="og:description" content="Save, browse, and share your favourite quotes by author, source, and category.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost/">
+  <meta property="og:image" content="http://localhost/hero-quotes.webp">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="450">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Quote Wall</h1>
+        <p class="subtitle">Save lines worth remembering from books, talks, and code.</p>
+      </div>
+      <div class="user-bar" id="user-bar">
+        <span id="user-status" class="user-status">Not logged in</span>
+        <button type="button" id="logout-btn" class="btn btn-secondary hidden">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="hero-card" aria-label="Introduction">
+      <div class="hero-copy">
+        <h2>Words that stay with you</h2>
+        <p>Browse quotes shared by the community, filter by category, or sign in to add and manage your own collection.</p>
+      </div>
+      <img
+        src="/hero-quotes.webp"
+        width="800"
+        height="450"
+        alt="Open notebook with a fountain pen and books in warm sunlight"
+        class="hero-image"
+        fetchpriority="high"
+      >
+    </section>
+
+    <div id="feedback-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <div class="workspace-grid">
+      <aside class="sidebar">
+        <section id="auth-section" class="panel" aria-labelledby="auth-heading">
+          <h2 id="auth-heading">Account</h2>
+
+          <div class="auth-tabs" role="tablist" aria-label="Account actions">
+            <button type="button" id="tab-login" class="tab-btn active" role="tab" aria-selected="true">Log in</button>
+            <button type="button" id="tab-register" class="tab-btn" role="tab" aria-selected="false">Register</button>
+          </div>
+
+          <form id="login-form" class="stack-form">
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="100" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="100" placeholder="Your password">
+            </div>
+            <button type="submit" class="btn btn-primary">Log in</button>
+          </form>
+
+          <form id="register-form" class="stack-form hidden">
+            <div class="field">
+              <label for="register-name">Display name</label>
+              <input id="register-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="50" placeholder="e.g. Elena">
+            </div>
+            <div class="field">
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="100" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="register-password">Password (min 6 chars)</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="100" placeholder="At least 6 characters">
+            </div>
+            <button type="submit" class="btn btn-primary">Create account</button>
+          </form>
+        </section>
+
+        <section id="add-quote-section" class="panel hidden" aria-labelledby="add-heading">
+          <h2 id="add-heading">Add a Quote</h2>
+          <form id="quote-form" class="stack-form">
+            <div class="field">
+              <label for="quote-text">Quote text (3–300 chars)</label>
+              <textarea id="quote-text" name="text" rows="3" required minlength="3" maxlength="300" placeholder="Write the memorable line..."></textarea>
+            </div>
+            <div class="field">
+              <label for="quote-author">Author (2–80 chars)</label>
+              <input id="quote-author" name="author" type="text" required minlength="2" maxlength="80" placeholder="Who said or wrote it">
+            </div>
+            <div class="field">
+              <label for="quote-source">Source (2–100 chars)</label>
+              <input id="quote-source" name="source" type="text" required minlength="2" maxlength="100" placeholder="Book, talk, film, or essay">
+            </div>
+            <div class="field">
+              <label for="quote-category">Category</label>
+              <select id="quote-category" name="category" required>
+                <option value="Life">Life</option>
+                <option value="Tech">Tech</option>
+                <option value="Books">Books</option>
+                <option value="Motivation">Motivation</option>
+                <option value="Humor">Humor</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Publish quote</button>
+          </form>
+        </section>
+      </aside>
+
+      <section class="quotes-section" aria-labelledby="quotes-heading">
+        <div class="quotes-toolbar">
+          <h2 id="quotes-heading">Community Quotes</h2>
+          <div class="filter-group">
+            <label for="category-filter">Filter by category</label>
+            <select id="category-filter" name="categoryFilter">
+              <option value="All">All categories</option>
+              <option value="Life">Life</option>
+              <option value="Tech">Tech</option>
+              <option value="Books">Books</option>
+              <option value="Motivation">Motivation</option>
+              <option value="Humor">Humor</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="empty-state" class="empty-state hidden">No quotes match this view yet. Log in and add the first one!</p>
+        <ul id="quotes-list" class="quotes-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Quote Wall · Built with Express 5, node:sqlite, and vanilla JavaScript.</p>
+    </div>
+  </footer>
+</body>
+</html>
