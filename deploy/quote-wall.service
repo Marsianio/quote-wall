@@ -1,0 +1,14 @@
+[Unit]
+Description=Quote Wall Node.js Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/quote-wall/api
+EnvironmentFile=/opt/quote-wall/api/.env
+ExecStart=/usr/bin/node /opt/quote-wall/api/server.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
