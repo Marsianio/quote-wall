@@ -38,6 +38,7 @@ app.set('trust proxy', 1);
 // Lesson 12: Security headers and strict Content Security Policy (no inline scripts/styles).
 app.use(
   helmet({
+    hsts: process.env.ENABLE_HSTS === 'true',
     contentSecurityPolicy: {
       useDefaults: false,
       directives: {
