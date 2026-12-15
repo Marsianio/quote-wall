@@ -88,8 +88,7 @@ Verified against `http://localhost/` (served via WSL Nginx + `quote-wall.service
 - **Best Practices:** 100
 - **SEO:** 100
 
-> Save your Chrome DevTools (Mobile, Incognito) screenshot to `docs/lighthouse.png` and embed it here:
-> `![Lighthouse Mobile Audit](docs/lighthouse.png)`
+![Lighthouse Mobile Audit](docs/Lighthouse.jpg)
 
 ## Security Test Results (Lesson 12)
 
